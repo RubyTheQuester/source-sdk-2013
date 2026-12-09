@@ -1099,6 +1099,7 @@ void CTFPlayerModelPanel::EquipItem( CEconItemView *pItem )
 				{
 					SetSequence(iSequence, true);
 				}
+			}
 			if ( strcmp( pItemDef->GetItemClass(), "tf_weapon_katana" ) == 0 && m_iCurrentClassIndex == TF_CLASS_DEMOMAN )
 			{
 				iAnimSlot = TF_WPN_TYPE_ITEM1;
