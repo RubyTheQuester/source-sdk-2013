@@ -5381,7 +5381,7 @@ bool CEconItemSchema::BInitItems( KeyValues *pKVItems, CUtlVector<CUtlString> *p
 				nMapIndex = m_mapItems.Insert( nItemIndex, pItemDef );
 				m_mapItemsSorted.Insert( nItemIndex, pItemDef );
 				SCHEMA_INIT_SUBSTEP( m_mapItems[nMapIndex]->BInitFromKV( pKVItem, pVecErrors ) );
-				m_mapItemsName.Insert(pItemDef->GetDefinitionName(), pItemDef);
+				m_mapItemsName.Insert( pItemDef->GetDefinitionName(), pItemDef );
 
 				// Cache off Tools references
 				if ( pItemDef->IsTool() )
@@ -5515,7 +5515,7 @@ bool CEconItemSchema::DeleteItemDefinition( int iDefIndex )
 		CEconItemDefinition* pItemDef = m_mapItems[nMapIndex];
 		if ( pItemDef )
 		{
-			m_mapItemsName.Remove(pItemDef->GetDefinitionName());
+			m_mapItemsName.Remove( pItemDef->GetDefinitionName() );
 			m_mapItems.RemoveAt( nMapIndex );
 			delete pItemDef;
 			return true;
@@ -6481,10 +6481,10 @@ void CEconItemSchema::ItemTesting_CreateTestDefinition( int iCloneFromItemDef, i
 	int nMapIndex = m_mapItems.Find( iNewDef );
 	if ( !m_mapItems.IsValidIndex( nMapIndex ) )
 	{
-		CEconItemDefinition* pItemDef = CreateEconItemDefinition();
-		nMapIndex = m_mapItems.Insert(iNewDef, pItemDef);
+		CEconItemDefinition* pItemDef = CreateEconItemDefinition() ;
+		nMapIndex = m_mapItems.Insert( iNewDef, pItemDef );
 		m_mapItemsSorted.Insert( iNewDef, m_mapItems[nMapIndex] );
-		m_mapItemsName.Insert(pItemDef->GetDefinitionName(), pItemDef);
+		m_mapItemsName.Insert( pItemDef->GetDefinitionName(), pItemDef );
 	}
 
 	// Find & copy the clone item def's data in
@@ -6502,11 +6502,11 @@ void CEconItemSchema::ItemTesting_CreateTestDefinition( int iCloneFromItemDef, i
 //-----------------------------------------------------------------------------
 void CEconItemSchema::ItemTesting_DiscardTestDefinition( int iDef )
 {
-	int nIndex = m_mapItems.Find(iDef);
-	if (nIndex != m_mapItems.InvalidIndex())
+	int nIndex = m_mapItems.Find( iDef );
+	if ( nIndex != m_mapItems.InvalidIndex() )
 	{
-		m_mapItemsName.Remove(m_mapItems[nIndex]->GetDefinitionName());
-		m_mapItems.RemoveAt(nIndex);
+		m_mapItemsName.Remove( m_mapItems[nIndex]->GetDefinitionName() );
+		m_mapItems.RemoveAt( nIndex );
 	}
 	m_mapItemsSorted.Remove( iDef );
 }
@@ -6795,8 +6795,8 @@ const CEconItemDefinition *CEconItemSchema::GetItemDefinition( int iItemIndex ) 
 //-----------------------------------------------------------------------------
 CEconItemDefinition *CEconItemSchema::GetItemDefinitionByName( const char *pszDefName )
 {
-	int nIndex = m_mapItemsName.Find(pszDefName);
-	if (nIndex != m_mapItemsName.InvalidIndex())
+	int nIndex = m_mapItemsName.Find( pszDefName );
+	if ( nIndex != m_mapItemsName.InvalidIndex() )
 		return m_mapItemsName[nIndex];
 	return NULL;
 }
@@ -6960,14 +6960,14 @@ bool CEconItemSchema::SetupPreviewItemDefinition( KeyValues *pKV )
 	if ( !m_mapItems.IsValidIndex( nMapIndex ) )
 	{
 		pItemDef = CreateEconItemDefinition();
-		nMapIndex = m_mapItems.Insert(PREVIEW_ITEM_DEFINITION_INDEX, pItemDef);
-		m_mapItemsName.Insert(pItemDef->GetDefinitionName(), pItemDef);
+		nMapIndex = m_mapItems.Insert( PREVIEW_ITEM_DEFINITION_INDEX, pItemDef );
+		m_mapItemsName.Insert( pItemDef->GetDefinitionName(), pItemDef );
 	}
 	else
 	{
-		pItemDef = m_mapItems[nMapIndex];
+		pItemDef = m_mapItems[ nMapIndex ];
 	}
-	//CEconItemDefinition* pItemDef = m_mapItems[nMapIndex];
+
 	return pItemDef->BInitFromKV( pKV );
 }
 #endif // defined(CLIENT_DLL) || defined(GAME_DLL)
